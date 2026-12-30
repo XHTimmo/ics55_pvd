@@ -1,6 +1,6 @@
 TOP := ics55_pvd
 SCREEN := pvd_screen.py
-CMP ?= ../ics55_ecos_cmp
+CMP ?= ../ics55_cmp
 -include local.mk
 include $(CMP)/monitor.mk
 

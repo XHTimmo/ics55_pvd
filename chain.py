@@ -7,7 +7,7 @@ from sim import mom_adapter
 
 
 def view(name,rc):
-    root=Path(__file__).resolve().parent if name=='pvd' else Path(__file__).resolve().parents[1]/('ics55_ecos_'+name)
+    root=Path(__file__).resolve().parent if name=='pvd' else Path(__file__).resolve().parents[1]/('ics55_'+name)
     p=root/'views'/('ics55_'+name+'.sp') if rc=='sch' else root/'build/physical'/(rc+'.reduced.spice')
     return p.read_text().replace('\\$','zz').replace('$','zz').replace('mom_3t','bgr_mom')
 

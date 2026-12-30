@@ -17,7 +17,7 @@ Xpvd avdd 0 buffered_ref divided enable good 0 0 0 avdd 0 0 0 0 ics55_pvd
 Cload good 0 100f
 ```
 
-- `vdd g ref vsense en out s0 … s7` 为物理端序。`ref` 接 [VREF](https://github.com/XHTimmo/ics55_ecos_vref) 输出，`vsense` 接分压点。`en` 高有效，选择端为高有效独热码。所有信号在 3.3 V 域，需在宏外加隔离、电平转换和掉电保护。参考梯持续加载参考源，外部分压消耗约 `Vmon/40 kΩ`，未计入本宏电流。
+- `vdd g ref vsense en out s0 … s7` 为物理端序。`ref` 接 [VREF](https://github.com/XHTimmo/ics55_vref) 输出，`vsense` 接分压点。`en` 高有效，选择端为高有效独热码。所有信号在 3.3 V 域，需在宏外加隔离、电平转换和掉电保护。参考梯持续加载参考源，外部分压消耗约 `Vmon/40 kΩ`，未计入本宏电流。
 - 使能后电压上升越过上门限时 `out=1`，下降到下门限时 `out=0`。禁用也输出低。控制器的 `undervoltage` 为有效期内同步后的低压指示。毫伏模型输入为**分压前**的电压，使用理想门限。
 - 数字控制器默认 10 MHz。`enable`、`reference_ready`、`pls`、中断使能与清除使用同步配置。先禁用模拟核，等待 20 周期，清除旧选择，再等 20 周期，设定新选择，等 20 周期后使能，再等 150 周期才置 `valid`。重新选档时屏蔽初始状态变化。选档时短暂全零仅用于禁用期。
 - `good_async` 来自模拟 `out`。`irq_rise_en` 对应电压恢复，`irq_fall_en` 对应欠压。`pending` 保持到 `clear_irq`，新事件优先。`wake_request` 提供无时钟的组合唤醒请求，欠压允许时保持低压请求，恢复允许时在同步历史更新前请求唤醒。停钟前应等 `valid` 并保持配置和常供电。短脉冲可能漏采，整片需接常开唤醒锁存与 CDC 验证。没有实现特定 MCU 的总线寄存器映射。
